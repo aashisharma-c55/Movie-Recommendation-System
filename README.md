@@ -1,53 +1,109 @@
 # 🎬 Movie Recommendation System
 
-A Python-based Movie Recommendation System that helps users discover movies based on their interests, genres, and ratings.
+<p align="center">
+  <b>A Smart Movie Discovery Platform Powered by Machine Learning</b>
+</p>
 
-## Project Overview
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python" />
+  <img src="https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange" />
+  <img src="https://img.shields.io/badge/Framework-Streamlit-red?logo=streamlit" />
+  <img src="https://img.shields.io/badge/Status-In%20Development-yellow" />
+</p>
 
-Our application will allow users to:
+---
 
-- Search for movies.
-- Get 10 similar movie recommendations.
-- Explore movies by genre.
-- View top-rated movies.
-- Get recommendations using movie genres and user ratings.
+## 📌 About The Project
 
-## Technologies Used
+Movie Recommendation System is a machine learning-based application designed to help users discover movies based on their interests, genres, and ratings.
 
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Streamlit
-- MovieLens Small Dataset
-- Git & GitHub
+The system uses content-based filtering and collaborative filtering techniques to provide relevant movie recommendations.
 
-## Project Structure
+Our goal is to make movie discovery easier, smarter, and more personalized.
+
+## ✨ Features
+
+- 🔍 **Movie Search:** Search movies by their titles.
+- 🎥 **Similar Movies:** Get 10 similar movie recommendations.
+- 🎭 **Genre Exploration:** Explore movies based on different genres.
+- ⭐ **Top Rated Movies:** Discover highly rated movies.
+- 🤖 **Smart Recommendations:** Get recommendations using movie genres and user ratings.
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core Programming Language |
+| Pandas | Data Processing |
+| NumPy | Numerical Operations |
+| Scikit-learn | Machine Learning Algorithms |
+| Streamlit | Interactive Web Application |
+| MovieLens Small | Movie Dataset |
+| Git & GitHub | Version Control and Collaboration |
+
+## 🏗️ Project Architecture
+
+The project is divided into four major modules:
+
+**1. Data Engineering & Preprocessing**
+- Dataset loading and cleaning.
+- Handling missing and duplicate values.
+- Preparing structured movie and rating data.
+
+**2. Machine Learning & Recommendation Engine**
+- Movie search functionality.
+- Content-based filtering.
+- Collaborative filtering.
+- Cosine similarity and ranking.
+
+**3. System Architecture & Integration**
+- Defining common input and output formats.
+- Connecting individual modules.
+- Managing the recommendation service.
+- GitHub collaboration and integration.
+
+**4. Frontend, Testing & Documentation**
+- Streamlit application development.
+- User interface design.
+- Application testing.
+- Project documentation.
+
+## 📂 Project Structure
 
 ```text
 Movie-Recommendation-System/
 │
 ├── data/
+│
 ├── src/
+│   ├── data_loader.py
+│   ├── preprocessing.py
+│   ├── search.py
+│   ├── content_based.py
+│   ├── collaborative.py
+│   ├── ranking.py
+│   ├── contracts.py
+│   └── recommendation_service.py
+│
 ├── tests/
+│
 ├── app.py
 ├── requirements.txt
 └── README.md
 ```
 
-## Team Structure
+## ⚙️ Installation & Setup
 
-| Member | Responsibility |
-|---|---|
-| Member 1 | Data Engineering & Preprocessing |
-| Member 2 | Machine Learning & Recommendation Engine |
-| Member 3 | System Architecture & Integration |
-| Member 4 | Frontend, Testing & Documentation |
+**1. Clone the repository**
 
-## Project Status
+```bash
+git clone https://github.com/YOUR_USERNAME/Movie-Recommendation-System.git
+```
 
-🚧 Currently in Development.
+**2. Navigate to the project directory**
 
-## How to Run
+```bash
+cd Movie-Recommendation-System
+```
 
-Setup and execution instructions will be added as development progresses.
+**3. Create a
