@@ -189,14 +189,7 @@ Movie-Recommendation-System/
 ├── app.py
 ├── requirements.txt
 └── README.md
-```
-
-## 📊 Dataset
-
-This project uses the **MovieLens Small Dataset**, which contains movie information, genres and user ratings.
-
-Dataset: [MovieLens](https://grouplens.org/datasets/movielens/latest/)
-
+``` 
 ## ⚙️ Installation & Setup
 
 **1. Clone the repository**
