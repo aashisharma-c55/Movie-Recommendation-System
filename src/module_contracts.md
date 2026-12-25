@@ -13,8 +13,20 @@ This document defines the common communication rules between different modules o
 - `ratings.csv`
 
 **Expected Output:**
-- `movies_df`
-- `ratings_df`
+
+`movies_df`:
+- `movieId`
+- `title`
+- `genres` — list of lowercase, non-duplicate genre strings.
+
+Example: `["animation", "comedy"]`
+
+`ratings_df`:
+- `movieId`
+- `avg_rating`
+- `rating_count`
+
+Each movie should have its average rating and total rating count.
 
 ## 2. Recommendation Engine
 
@@ -31,6 +43,8 @@ This document defines the common communication rules between different modules o
 - Genres
 - Recommendation score
 
+Exact output format will be confirmed with the recommendation engine owner.
+
 ## 3. System Integration Module
 
 **Owner:** Member 3 — Aashi Sharma
@@ -40,6 +54,8 @@ This document defines the common communication rules between different modules o
 - Connect preprocessing and recommendation modules.
 - Provide a central recommendation service.
 - Maintain consistency between modules.
+- Verify compatibility between module functions.
+- Handle integration and service-level testing.
 
 ## 4. Frontend Module
 
@@ -53,10 +69,9 @@ This document defines the common communication rules between different modules o
 
 ## 5. General Rules
 
-- Use consistent function names and parameters.
+- Use consistent column names and data types.
 - Return structured data wherever possible.
 - Handle invalid inputs and empty results.
 - Discuss changes to shared interfaces before implementation.
-- Test modules before integration.
-
-**Note:** Exact function names and signatures will be finalized after discussion with the respective module owners.
+- Test individual modules before integration.
+- Coordinate integration testing after modules are connected.
