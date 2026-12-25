@@ -1,19 +1,20 @@
+
 """
 Central service layer for the Movie Recommendation System.
 
 Connects the frontend with recommendation modules.
 """
+from src.content_based import recommend_movies as get_similar_movies
+from src.search import search_movies as search_movies_by_title
+
 
 def search_movies(query, movies_df):
     """Search movies by title."""
-    if not query or movies_df.empty:
+
+    if not isinstance(query, str) or not query.strip() or movies_df.empty:
         return movies_df.iloc[0:0]
 
-    return movies_df[
-        movies_df["title"].str.contains(
-            query, case=False, na=False
-        )
-    ]
+    return search_movies_by_title(movies_df, query)
 
 
 def get_movies_by_genre(genre, movies_df):
@@ -32,6 +33,7 @@ def get_movies_by_genre(genre, movies_df):
         )
     ]
 
+
 def get_top_rated_movies(ratings_df, movies_df, limit=10):
     """Return top-rated movies."""
 
@@ -48,3 +50,10 @@ def get_top_rated_movies(ratings_df, movies_df, limit=10):
         movies_df,
         on="movieId"
     )
+def get_similar_movies_by_id(movie_id, movies_df, limit=10):
+    """Return movies similar to the selected movie."""
+
+    if movies_df.empty:
+        return movies_df.iloc[0:0]
+
+    return get_similar_movies(movies_df, movie_id, limit)
