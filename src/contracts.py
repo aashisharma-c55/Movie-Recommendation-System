@@ -1,16 +1,20 @@
 """
-Shared data structures for the Movie Recommendation System.
-
-This file defines the common format used by different modules.
+Final Data structures for Movie Recommendation System.
 """
 
 from typing import TypedDict, List
 
 
 class Movie(TypedDict):
-    movie_id: int
+    movieId: int
     title: str
     genres: List[str]
+
+
+class MovieRating(TypedDict):
+    movieId: int
+    avg_rating: float
+    rating_count: int
 
 
 class Recommendation(TypedDict):
