@@ -17,7 +17,7 @@ def search_movies(query, movies_df):
 
 
 def get_movies_by_genre(genre, movies_df):
-      """Filter movies by genre."""
+    """Filter movies by genre."""
 
     if not genre or movies_df.empty:
         return movies_df.iloc[0:0]
