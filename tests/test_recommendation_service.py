@@ -12,11 +12,7 @@ def sample_movies():
     return pd.DataFrame({
         "movieId": [1, 2, 3],
         "title": ["Toy Story", "Jumanji", "Grumpier Old Men"],
-        "genres": [
-            ["animation", "comedy"],
-            ["adventure", "fantasy"],
-            ["comedy", "romance"]
-        ]
+        "genres": [["animation", "comedy"],["adventure", "fantasy"],["comedy", "romance"]]
     })
 
 
