@@ -14,20 +14,8 @@ from src.content_based import (
 def sample_movies():
     return pd.DataFrame({
         "movieId": [1, 2, 3, 4, 5],
-        "title": [
-            "Avatar",
-            "Jumanji",
-            "Toy Story",
-            "Toy Story 2",
-            "Spiderman"
-        ],
-        "genres": [
-            ["action", "adventure", "sci-fi"],
-            ["adventure", "fantasy"],
-            ["animation", "comedy"],
-            ["animation", "comedy"],
-            ["action", "adventure"]
-        ]
+        "title": ["Avatar","Jumanji","Toy Story","Toy Story 2","Spiderman"],
+        "genres": [["action", "adventure", "sci-fi"],["adventure", "fantasy"],["animation", "comedy"],["animation", "comedy"],["action", "adventure"]]
     })
 
 
