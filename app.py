@@ -2,7 +2,7 @@ import streamlit as st
 from ui.home import show_home
 
 st.set_page_config(
-    page_title="Movie Recommendation System",
+    page_title="CineMatch",
     page_icon="🎬",
     layout="wide"
 )
