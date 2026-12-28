@@ -1,7 +1,9 @@
 import streamlit as st
 from ui.components import show_movie_card, show_section_title
 
-def show_home():
+
+def show_home(movies_df=None, ratings_df=None):
+
     st.title("🎬 CineMatch")
     st.subheader("Your Next Favourite Movie Awaits!")
 
@@ -9,25 +11,75 @@ def show_home():
 
     st.divider()
 
-    show_section_title("🔎 Find Your Movie")
+    show_section_title("🔎 Search Movies")
 
     movie_name = st.text_input(
         "Search by movie name",
-        placeholder="e.g. Inception, Titanic..."
+        placeholder="e.g. Inception, Titanic"
     )
 
-    st.info("Movie search will be activated after module integration.")
+    if movies_df is None or movies_df.empty:
+        st.warning("Movie dataset is not connected yet.")
+        return
+
+    if movie_name:
+        results = movies_df[
+            movies_df["title"].str.contains(
+                movie_name, case=False, na=False
+            )
+        ]
+
+        if results.empty:
+            st.warning("No movies found.")
+        else:
+            for _, movie in results.iterrows():
+                show_movie_card(
+                    movie["title"],
+                    movie["genres"],
+                    "N/A",
+                    "N/A"
+                )
 
     st.divider()
 
-    show_section_title("🍿 Explore Movies")
+    show_section_title("🎭 Explore by Genre")
 
-    col1, col2, col3 = st.columns(3)
+    genres = sorted({
+        genre
+        for genre_list in movies_df["genres"]
+        if isinstance(genre_list, list)
+        for genre in genre_list
+    })
 
-    col1.metric("Movie Collection", "Coming Soon")
-    col2.metric("Genres", "Coming Soon")
-    col3.metric("Recommendations", "Coming Soon")
+    if genres:
+        selected_genre = st.selectbox("Select genre", genres)
 
-    st.divider()
+        filtered = movies_df[
+            movies_df["genres"].apply(
+                lambda x: selected_genre in x
+                if isinstance(x, list) else False
+            )
+        ]
 
-    st.info("✨ CineMatch recommendation system is under development.")
+        for _, movie in filtered.iterrows():
+            show_movie_card(
+                movie["title"], movie["genres"], "N/A", "N/A"
+            )
+
+    if ratings_df is not None and not ratings_df.empty:
+        st.divider()
+        show_section_title("⭐ Top Rated Movies")
+
+        top_movies = ratings_df[
+            ratings_df["rating_count"] >= 5
+        ].sort_values(
+            "avg_rating", ascending=False
+        ).head(10).merge(movies_df, on="movieId")
+
+        for _, movie in top_movies.iterrows():
+            show_movie_card(
+                movie["title"],
+                movie["genres"],
+                movie["avg_rating"],
+                "N/A"
+            )
